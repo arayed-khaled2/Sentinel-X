@@ -2,6 +2,7 @@ const express = require('express')
 const session = require('express-session')
 const path = require('path')
 
+const { metricsMiddleware, metricsHandler } = require('./middleware/metrics')
 const db = require('./database/db')
 const seed = require('./database/seed')
 const { isAuthenticated } = require('./middleware/auth')
@@ -25,6 +26,8 @@ app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'))
 
 app.use(express.urlencoded({ extended: false }))
+// Page des métriques pour Prometheus (avant la session : inutile de créer une session pour Prometheus)
+app.get('/metrics', metricsHandler)
 app.use(express.static(path.join(__dirname, 'public')))
 
 app.use(session({
@@ -35,6 +38,7 @@ app.use(session({
 
 // AJOUT : le logger, après la session et avant les routes
 app.use(logger)
+app.use(metricsMiddleware)
 
 app.get('/', (req, res) => res.redirect('/login'))
 
