@@ -1,1 +1,10 @@
 *pdf
+
+node_modules/
+
+logs/
+
+*.db
+*.db-journal
+
+.env
