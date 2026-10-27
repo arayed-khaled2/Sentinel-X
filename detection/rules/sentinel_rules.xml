@@ -1,0 +1,73 @@
+<group name="sentinel_x,">
+
+  <rule id="100100" level="0">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^auth_failure$</field>
+    <description>Sentinel X : evenement echec d authentification</description>
+    <group>authentication,</group>
+  </rule>
+
+  <rule id="100101" level="5">
+    <if_sid>100100</if_sid>
+    <description>Sentinel X : echec de connexion pour l utilisateur $(dstuser) depuis $(source_ip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+  <rule id="100102" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>100101</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <description>Sentinel X : force brute detectee depuis $(source_ip) (5 echecs en 2 min)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,attack,pci_dss_10.2.4,pci_dss_10.2.5,pci_dss_11.4,</group>
+  </rule>
+
+  <rule id="100200" level="0">
+    <if_sid>86600</if_sid>
+    <field name="event_type" type="pcre2">^(http_request|validation_error|server_error|auth_failure)$</field>
+    <description>Sentinel X : requete traitee pour analyse injection web</description>
+    <group>web_attack,</group>
+  </rule>
+
+  <rule id="100201" level="9">
+    <if_sid>86600,100100,100101,100200</if_sid>
+    <field name="query" type="pcre2">(?i)(union\s+select|or\s+['"]?1['"]?\s*=\s*['"]?1|drop\s+table|information_schema|--)</field>
+    <description>Sentinel X : tentative d injection SQL detectee dans URL query depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>sql_injection,attack,pci_dss_6.5.1,pci_dss_11.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <rule id="100202" level="9">
+    <if_sid>86600,100100,100101,100200</if_sid>
+    <field name="body" type="pcre2">(?i)(union\s+select|or\s+['"]?1['"]?\s*=\s*['"]?1|drop\s+table|information_schema|--)</field>
+    <description>Sentinel X : tentative d injection SQL detectee dans POST body depuis $(source_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>sql_injection,attack,pci_dss_6.5.1,pci_dss_11.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <rule id="100300" level="3">
+    <if_sid>86600</if_sid>
+    <field name="event_type">^not_found$</field>
+    <description>Sentinel X : page non trouvee (404)</description>
+    <group>web_scan,</group>
+  </rule>
+
+  <rule id="100301" level="8" frequency="5" timeframe="60">
+    <if_matched_sid>100300</if_matched_sid>
+    <same_field>source_ip</same_field>
+    <description>Sentinel X : scan d endpoints detecte depuis $(source_ip) (5 pages 404 en 60s)</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>reconnaissance,attack,pci_dss_11.4,</group>
+  </rule>
+
+</group>

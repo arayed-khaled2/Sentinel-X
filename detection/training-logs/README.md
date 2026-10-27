@@ -1,4 +1,4 @@
-# Training Logs — Sentinel X
+# Training Logs : Sentinel X
 
 Ce dossier contient des jeux de faux logs applicatifs au format JSON (une ligne par événement / NDJSON), strictement conformes aux spécifications de `CONTRACT.md`.
 

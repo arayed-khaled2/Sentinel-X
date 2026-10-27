@@ -1,4 +1,4 @@
-# Wazuh — Détection Sentinel X
+# Wazuh : Détection Sentinel X
 
 Cette configuration démarre une pile Wazuh mono-nœud :
 
