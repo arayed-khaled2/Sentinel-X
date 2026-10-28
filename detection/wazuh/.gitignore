@@ -1,0 +1,5 @@
+# Certificats locaux générés pour cette machine : ne jamais les versionner.
+single-node/config/wazuh_indexer_ssl_certs/
+
+# Fichiers temporaires et journaux locaux.
+*.log
