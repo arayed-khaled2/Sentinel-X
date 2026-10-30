@@ -42,6 +42,8 @@ services:
       - ./config/wazuh_indexer_ssl_certs/wazuh.manager.pem:/etc/ssl/filebeat.pem
       - ./config/wazuh_indexer_ssl_certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key
       - ./config/wazuh_cluster/wazuh_manager.conf:/wazuh-config-mount/etc/ossec.conf
+      - ../../rules/sentinel_rules.xml:/var/ossec/etc/rules/sentinel_rules.xml:ro
+      - sentinel_logs:/var/log/sentinel:ro
 
   wazuh.indexer:
     image: wazuh/wazuh-indexer:4.14.9
@@ -111,3 +113,5 @@ volumes:
   wazuh-indexer-data:
   wazuh-dashboard-config:
   wazuh-dashboard-custom:
+  sentinel_logs:
+    external: true
