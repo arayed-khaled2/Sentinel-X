@@ -1,4 +1,4 @@
-# CONTRACT.md — Sentinel X
+# CONTRACT.md : Sentinel X
 
 Ce document regroupe les décisions prises ensemble par l'équipe.
 
