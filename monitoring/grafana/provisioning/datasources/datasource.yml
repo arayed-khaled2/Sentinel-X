@@ -1,0 +1,10 @@
+# Dit à Grafana où trouver Prometheus (configuré automatiquement au démarrage)
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
