@@ -1,0 +1,11 @@
+# Toutes les 15 secondes, Prometheus va lire les métriques
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: sentinel-app
+    metrics_path: /metrics
+    static_configs:
+      # host.docker.internal = "ton PC", vu depuis un conteneur Docker
+      # (dans le docker-compose final, ce sera "app:3000")
+      - targets: ['host.docker.internal:3000']
