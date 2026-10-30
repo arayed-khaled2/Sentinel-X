@@ -1,0 +1,9 @@
+# Charge automatiquement les dashboards JSON du dossier monitoring/grafana/dashboards
+apiVersion: 1
+
+providers:
+  - name: sentinel
+    folder: Sentinel X
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
