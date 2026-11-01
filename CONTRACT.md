@@ -281,3 +281,15 @@ Règles Git :
 - Pour ajouter son travail à `main`, on ouvre une Pull Request qu'un autre membre relit.
 - Messages de commit : `type(partie): message`, par exemple `feat(app): add JSON logger`.
 - Types utilisés : `feat` (fonctionnalité), `fix` (correction), `docs` (documentation), `test` (tests), `chore` (organisation).
+
+---
+
+## 10. Validation
+
+Chaque membre a relu ce contrat et est d'accord avec son contenu.
+
+| Membre | Rôle                           | Date       | Validé |
+|--------|--------------------------------|------------|--------|
+| Khaled | Dev / Observabilité            | 2026-11-01 | Oui    |
+| Ethan  | Blue team / Détection          | 2026-11-01 | Oui    |
+| Amed   | Red team / Tests & Intégration | 2026-11-01 | Oui    |
