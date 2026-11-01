@@ -9,3 +9,5 @@ logs/
 
 .env
 /scripts
+
+coverage/

@@ -74,8 +74,13 @@ app.use((err, req, res, next) => {
   res.status(500).send('Internal server error')
 })
 
-app.listen(PORT, () => {
-  console.log(`SupportDesk running on http://localhost:${PORT}`)
-  // AJOUT : log de démarrage
-  logger.writeLog({ event_type: 'app_start', message: `SupportDesk started on port ${PORT}` })
-})
+// On démarre le serveur seulement si on lance "node app.js".
+// Quand les tests importent ce fichier, ils utilisent l'app sans ouvrir de port.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`SupportDesk running on http://localhost:${PORT}`)
+    logger.writeLog({ event_type: 'app_start', message: `SupportDesk started on port ${PORT}` })
+  })
+}
+
+module.exports = app

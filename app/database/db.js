@@ -1,7 +1,9 @@
 const Database = require('better-sqlite3')
 const path = require('path')
 
-const db = new Database(path.join(__dirname, '..', 'supportdesk.db'))
+// DB_PATH permet aux tests d'utiliser une base temporaire en mémoire (':memory:')
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'supportdesk.db')
+const db = new Database(DB_PATH)
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
