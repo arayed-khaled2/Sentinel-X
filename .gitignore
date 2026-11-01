@@ -8,3 +8,4 @@ logs/
 *.db-journal
 
 .env
+/script
