@@ -6,8 +6,9 @@ Aucune cible tierce, aucun scan réseau hors du périmètre défini.
 Injections en lecture seule uniquement. Aucune instruction destructive (DROP, DELETE) sur les tables applicatives.
 
 ### Scope
-- Endpoints : GET /products, GET /items, POST /login, POST /search
+- Endpoints : POST /tickets/search (LIKE), GET /tickets?status= (WHERE) -- authentification requise au prealable
 - Hôte cible : http://localhost:8080 (ou http://app:8080 sur le réseau Docker)
+- Compte de test : admin@supportdesk.local / Admin_123
 
 ### Attack vectors
 Injection SQL via les paramètres URL et le corps de requête HTTP (contournement par tautologie ' OR 1=1, UNION SELECT, extraction du schéma d'information).
