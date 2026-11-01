@@ -7,7 +7,6 @@ services:
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     extra_hosts:
-      # Sur Linux, nécessaire pour que host.docker.internal fonctionne
       - "host.docker.internal:host-gateway"
 
   grafana:
